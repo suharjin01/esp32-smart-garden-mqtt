@@ -89,7 +89,7 @@ Sistem ini menggunakan broker **`kebunpintar.cloud.shiftr.io`** dengan struktur 
    // Pada fungsi connect():
    client.connect("ESP32-Kebun", "USERNAME_MQTT", "PASSWORD_MQTT");
    ```
-   ### Skema Rangkaian (Wiring Diagram)
+### Skema Rangkaian (Wiring Diagram)
 
 ```text
                        +-----------------------+
