@@ -89,6 +89,31 @@ Sistem ini menggunakan broker **`kebunpintar.cloud.shiftr.io`** dengan struktur 
    // Pada fungsi connect():
    client.connect("ESP32-Kebun", "USERNAME_MQTT", "PASSWORD_MQTT");
    ```
+   ### Skema Rangkaian (Wiring Diagram)
+
+```text
+                       +-----------------------+
+
+                       |         ESP32         |
+                       |                       |
+[LED RGB]              |                       |           [Sensor DHT22]
+  ├── R ──[220Ω]───────┤ GPIO 27       GPIO 17 ├─────────── DATA
+  ├── G ──[220Ω]───────┤ GPIO 26           3V3 ├─────────── VCC (+)
+  ├── B ──[220Ω]───────┤ GPIO 25           GND ├─────────── GND (-)
+  └── GND (-) ─────────┤ GND                   |
+
+                       |                       |      [Soil Moisture Sensor]
+[Modul Relay 1-Ch]     |               GPIO 34 ├─────────── AOUT (Signal)
+  ├── IN (Signal) ─────┤ GPIO 16           3V3 ├─────────── VCC (+)
+  ├── VCC (+) ─────────┤ VIN (5V)          GND ├─────────── GND (-)
+  └── GND (-) ─────────┤ GND                   |
+                       +-----------------------+
+
+[Koneksi Pompa Air ke Relay]
+  Adaptor 12V/5V (+) ──────► COM (Relay)
+  NO (Relay) ──────────────► Pompa Air (+)
+  Pompa Air (-) ───────────► Adaptor 12V/5V (-)
+```
 4. **Pilih Board & Port**
    * Pilih **Tools > Board > ESP32 Arduino > DOIT ESP32 DEVKIT V1** (sesuaikan dengan tipe board ESP32 milikmu).
    * Pilih **Port** COM yang sesuai.
