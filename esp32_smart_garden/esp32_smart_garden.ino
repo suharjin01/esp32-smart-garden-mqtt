@@ -87,15 +87,33 @@ void publishDht() {
   }
 }
 
+//void publishSoil() {
+//  int value = analogRead(pinSoil);
+//  String kelembaban = String(value);  // Diperbaiki: mengambil hasil pembacaan sensor (value)
+//  String statusPompa = pinRelay ? "ON" : "OFF";
+//
+//  if (value > threshold) {
+//    client.publish("uma/soil", kelembaban.c_str());
+//    client.publish("uma/pompa/status", statusPompa.c_str());
+//  }
+//}
+
 void publishSoil() {
   int value = analogRead(pinSoil);
-  String kelembaban = String(value);  // Diperbaiki: mengambil hasil pembacaan sensor (value)
-  String statusPompa = pinRelay ? "ON" : "OFF";
-
+  String kelembaban = String(value);
+  // 1. Selalu kirim data sensor ke dashboard (baik basah maupun kering) 
+  client.publish("uma/soil", kelembaban.c_str());
+  // 2. Logika otomatis menyalakan/mematikan pompa 
   if (value > threshold) {
-    client.publish("uma/soil", kelembaban.c_str());
-    client.publish("uma/pompa/status", statusPompa.c_str());
+    // Tanah kering (> 2500) -> Nyalakan pompa (Active LOW)   
+    digitalWrite(pinRelay, LOW);
+  } else {
+    // Tanah basah (<= 2500) -> Matikan pompa   
+    digitalWrite(pinRelay, HIGH);
   }
+  // 3. Baca status relay yang sebenarnya (LOW berarti ON) 
+  String statusPompa = (digitalRead(pinRelay) == LOW) ? "ON" : "OFF";
+  client.publish("uma/pompa/status", statusPompa.c_str());
 }
 
 void subscribeRelay(String &topic, String &data) {
